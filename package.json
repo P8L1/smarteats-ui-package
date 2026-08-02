@@ -1,0 +1,14 @@
+{
+  "name": "smarteats-ui-package",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production web-interface assets for the SmartEats Delphi application.",
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild src/smarteats-ui.js --bundle --minify --target=chrome109 --outfile=dist/smarteats-ui.min.js && esbuild src/smarteats-ui.css --bundle --minify --outfile=dist/smarteats-ui.min.css",
+    "check": "npm run build && node --check src/smarteats-ui.js && node --check dist/smarteats-ui.min.js && node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.8"
+  }
+}
